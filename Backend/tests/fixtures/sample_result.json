@@ -1,0 +1,2068 @@
+{
+  "audio_id": "sample_20251130_161638",
+  "timestamp": "2025-11-30T11:16:46.370090Z",
+  "duration": 148.32,
+  "num_speakers": 10,
+  "segments": [
+    {
+      "start_time": 2.5,
+      "end_time": 13.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.888637900352478,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.9136289954185486,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.8743926882743835,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.8700538873672485,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.8680139780044556,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.8641259670257568,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.8680294752120972,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.8779510855674744,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.878546416759491,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 2.5,
+      "end_time": 10.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9047078490257263,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 10.5,
+      "end_time": 14.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.8727246522903442,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.0,
+      "end_time": 44.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.9462971091270447,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.9344877004623413,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.9339745044708252,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.9335047602653503,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9326292276382446,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.9326006174087524,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.9294698238372803,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 33.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.981344997882843,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 14.5,
+      "end_time": 33.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9808989763259888,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 33.5,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.8789212703704834,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 33.5,
+      "end_time": 44.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9166696071624756,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 45.0,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.6905905604362488,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 45.0,
+      "end_time": 46.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.7204821705818176,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 47.5,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.8943488597869873,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.903015673160553,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.917896568775177,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.9259616136550903,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.9297436475753784,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9285149574279785,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.9326659440994263,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.9331039190292358,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9328795075416565,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 48.0,
+      "end_time": 63.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9303671717643738,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 65.5,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.8798812031745911,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 65.5,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.8729090094566345,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 65.5,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.9019537568092346,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.9198877215385437,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.913463294506073,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9055256843566895,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 71.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.8956277966499329,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 71.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.8986209630966187,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 71.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.8970348238945007,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 66.0,
+      "end_time": 71.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9029338359832764,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 72.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.9579571485519409,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 72.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.9536019563674927,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 72.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9482235312461853,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 72.0,
+      "end_time": 76.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9437320232391357,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.5358386039733887,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.563655436038971,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.5937221646308899,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.6314611434936523,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.6722702383995056,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.7392252683639526,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.6111450791358948,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 77.0,
+      "end_time": 77.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.6757000684738159,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.7289069890975952,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.818812370300293,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.8342298269271851,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.8436895608901978,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.7858915328979492,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.7383315563201904,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.671080470085144,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 78.0,
+      "end_time": 78.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.6139322519302368,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.8458016514778137,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.8509786128997803,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.8360463976860046,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.8169758915901184,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.8183915615081787,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.8276609778404236,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.8496354222297668,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.8778691291809082,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9127750992774963,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 79.0,
+      "end_time": 80.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.931759774684906,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 81.5,
+      "end_time": 83.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.6425874829292297,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 81.5,
+      "end_time": 83.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.6706042885780334,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.9309750199317932,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.910210371017456,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.9077401161193848,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.916979193687439,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.9098274111747742,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 82.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.907004714012146,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 83.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.6911567449569702,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 82.0,
+      "end_time": 83.0,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.6959434747695923,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 84.0,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.651168704032898,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 84.0,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.5710155367851257,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.7150980830192566,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.7411541938781738,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.7339144349098206,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.7539539337158203,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.7376828193664551,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.7458640336990356,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 83.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.7427842020988464,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 84.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.7854347229003906,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 84.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.7569618225097656,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 84.5,
+      "end_time": 87.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.7579753398895264,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.8834748268127441,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.8840144276618958,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.877819836139679,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.871651291847229,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.8630583882331848,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.8507351875305176,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.8441338539123535,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.8936676979064941,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.8904787302017212,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 88.0,
+      "end_time": 90.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.8368919491767883,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.9627936482429504,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.9629523158073425,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.9600618481636047,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.9551266431808472,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.9541678428649902,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9532896876335144,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.9523321390151978,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 91.0,
+      "end_time": 96.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9454628825187683,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.0,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.9425157308578491,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.9453455805778503,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.9462687969207764,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 98.5,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.7993434071540833,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 98.5,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.781103253364563,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 134.5,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9638592600822449,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 143.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.9464940428733826,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 137.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.9583696126937866,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 122.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9645895957946777,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 97.5,
+      "end_time": 122.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9634084701538086,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 99.0,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.9525610208511353,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 99.0,
+      "end_time": 143.0,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.9576799273490906,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 122.5,
+      "end_time": 137.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9632506966590881,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 122.5,
+      "end_time": 137.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9605042934417725,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 135.0,
+      "end_time": 143.0,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.9021035432815552,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 138.0,
+      "end_time": 142.5,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.9345640540122986,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 138.0,
+      "end_time": 142.5,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9363865256309509,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 138.0,
+      "end_time": 142.5,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.945898175239563,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.0,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.5269902348518372,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.5354970097541809,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.5303036570549011,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.5080493688583374,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.522884726524353,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 143.5,
+      "end_time": 144.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.5686751008033752,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_00",
+      "confidence": 0.9241490960121155,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_01",
+      "confidence": 0.9165686964988708,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_02",
+      "confidence": 0.902988851070404,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_03",
+      "confidence": 0.8802568912506104,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_04",
+      "confidence": 0.8642961382865906,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_05",
+      "confidence": 0.8600980639457703,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_06",
+      "confidence": 0.8587821125984192,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_07",
+      "confidence": 0.8535208702087402,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_08",
+      "confidence": 0.9340346455574036,
+      "speech_type": "overlap"
+    },
+    {
+      "start_time": 145.0,
+      "end_time": 146.0,
+      "speaker_id": "SPEAKER_09",
+      "confidence": 0.9511189460754395,
+      "speech_type": "overlap"
+    }
+  ],
+  "speaker_transitions": [
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 11.0
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 44.0
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 2.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 11.5
+    },
+    {
+      "timestamp": 14.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 30.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 32.0
+    },
+    {
+      "timestamp": 14.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 18.5
+    },
+    {
+      "timestamp": 33.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 33.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 13.0
+    },
+    {
+      "timestamp": 45.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 45.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 47.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 48.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 15.5
+    },
+    {
+      "timestamp": 65.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 65.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 12.0
+    },
+    {
+      "timestamp": 65.5,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 12.0
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 10.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 10.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 10.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 10.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 5.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 5.5
+    },
+    {
+      "timestamp": 66.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 5.5
+    },
+    {
+      "timestamp": 72.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 72.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 4.5
+    },
+    {
+      "timestamp": 72.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 4.5
+    },
+    {
+      "timestamp": 72.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 4.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 77.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 78.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 79.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 81.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 81.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 1.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 82.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 83.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 4.0
+    },
+    {
+      "timestamp": 84.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "interruption",
+      "overlap_duration": 3.0
+    },
+    {
+      "timestamp": 84.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 3.0
+    },
+    {
+      "timestamp": 84.5,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 3.0
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 8.0
+    },
+    {
+      "timestamp": 88.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 8.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 91.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 97.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 46.5
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 46.5
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 46.5
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 37.0
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 45.5
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 40.0
+    },
+    {
+      "timestamp": 97.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 24.5
+    },
+    {
+      "timestamp": 99.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 23.0
+    },
+    {
+      "timestamp": 99.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 45.0
+    },
+    {
+      "timestamp": 122.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 20.5
+    },
+    {
+      "timestamp": 122.5,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 15.0
+    },
+    {
+      "timestamp": 135.0,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 2.5
+    },
+    {
+      "timestamp": 138.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 5.0
+    },
+    {
+      "timestamp": 138.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 4.5
+    },
+    {
+      "timestamp": 138.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 4.5
+    },
+    {
+      "timestamp": 143.5,
+      "from_speaker": "SPEAKER_09",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 143.5,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 143.5,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 143.5,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 143.5,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "overlap",
+      "overlap_duration": 0.5
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_00",
+      "transition_type": "clean_switch",
+      "overlap_duration": 0.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_00",
+      "to_speaker": "SPEAKER_01",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_01",
+      "to_speaker": "SPEAKER_02",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_02",
+      "to_speaker": "SPEAKER_03",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_03",
+      "to_speaker": "SPEAKER_04",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_04",
+      "to_speaker": "SPEAKER_05",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_05",
+      "to_speaker": "SPEAKER_06",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_06",
+      "to_speaker": "SPEAKER_07",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_07",
+      "to_speaker": "SPEAKER_08",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    },
+    {
+      "timestamp": 145.0,
+      "from_speaker": "SPEAKER_08",
+      "to_speaker": "SPEAKER_09",
+      "transition_type": "interruption",
+      "overlap_duration": 1.0
+    }
+  ],
+  "metadata": {
+    "processing_time_ms": 7670,
+    "model_version": "hawk-ear-diarization-v1.0.0",
+    "der_estimate": 0.0752,
+    "sample_rate": 16000,
+    "device": "cpu"
+  }
+}

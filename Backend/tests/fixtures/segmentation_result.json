@@ -1,0 +1,56 @@
+{
+  "audio_id": "0c6fdcf8-585d-4a27-a1a9-91e7b34235d8",
+  "timestamp": "2025-11-30T16:11:28.739394",
+  "duration": 10.5,
+  "segments": [
+    {
+      "start": 0,
+      "end": 2.0,
+      "audio_type": "music",
+      "gender": null,
+      "confidence": 0.7
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "audio_type": "music",
+      "gender": null,
+      "confidence": 0.7
+    },
+    {
+      "start": 4.0,
+      "end": 6.0,
+      "audio_type": "music",
+      "gender": null,
+      "confidence": 0.5
+    },
+    {
+      "start": 6.0,
+      "end": 8.0,
+      "audio_type": "music",
+      "gender": null,
+      "confidence": 0.5
+    },
+    {
+      "start": 8.0,
+      "end": 10.0,
+      "audio_type": "music",
+      "gender": null,
+      "confidence": 0.5
+    },
+    {
+      "start": 10.0,
+      "end": 10.5,
+      "audio_type": "silence",
+      "gender": null,
+      "confidence": 0.95
+    }
+  ],
+  "metadata": {
+    "audio_file": "sample_audio.wav",
+    "sample_rate": 16000,
+    "num_segments": 6,
+    "processing_time": 0.497,
+    "used_diarization": false
+  }
+}

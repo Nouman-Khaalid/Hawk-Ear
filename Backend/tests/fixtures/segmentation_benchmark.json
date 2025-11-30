@@ -1,0 +1,83 @@
+{
+  "audio_file": "sample_audio.wav",
+  "sample_rate": 16000,
+  "timestamp": "2025-11-27 17:05:16",
+  "benchmarks": {
+    "feature_extraction": {
+      "operation": "Feature Extraction (2s segment)",
+      "num_runs": 100,
+      "min_time": 0.07415318489074707,
+      "max_time": 1.024282455444336,
+      "avg_time": 0.08919734716415405,
+      "median_time": 0.08306920528411865,
+      "std_dev": 0.09453886398971696,
+      "features_extracted": 19
+    },
+    "classification": {
+      "operation": "Audio Type Classification",
+      "num_runs": 1000,
+      "min_time": 0.0,
+      "max_time": 0.0005669593811035156,
+      "avg_time": 5.669593811035157e-07,
+      "median_time": 0.0,
+      "std_dev": 1.7928829850865378e-05
+    },
+    "gender_detection": {
+      "operation": "Gender Detection",
+      "num_runs": 1000,
+      "min_time": 0.0,
+      "max_time": 0.0,
+      "avg_time": 0.0,
+      "median_time": 0.0,
+      "std_dev": 0.0
+    },
+    "full_processing": [
+      {
+        "operation": "Full Processing (1.0s segments)",
+        "audio_duration": 10.5,
+        "segment_duration": 1.0,
+        "num_segments": 11,
+        "processing_time": 0.43380308151245117,
+        "real_time_factor": 0.04131457919166202,
+        "segments_per_second": 25.357127389802265,
+        "speech_percentage": 0.0,
+        "average_confidence": 0.66
+      },
+      {
+        "operation": "Full Processing (2.0s segments)",
+        "audio_duration": 10.5,
+        "segment_duration": 2.0,
+        "num_segments": 6,
+        "processing_time": 0.40793585777282715,
+        "real_time_factor": 0.03885103407360259,
+        "segments_per_second": 14.708194647947087,
+        "speech_percentage": 0.0,
+        "average_confidence": 0.64
+      },
+      {
+        "operation": "Full Processing (5.0s segments)",
+        "audio_duration": 10.5,
+        "segment_duration": 5.0,
+        "num_segments": 3,
+        "processing_time": 0.3998689651489258,
+        "real_time_factor": 0.03808275858561198,
+        "segments_per_second": 7.502457708571333,
+        "speech_percentage": 47.62,
+        "average_confidence": 0.77
+      }
+    ],
+    "memory_usage": {
+      "operation": "Memory Usage",
+      "memory_before_mb": 211.5078125,
+      "memory_after_mb": 211.5078125,
+      "memory_increase_mb": 0.0,
+      "num_segments": 6
+    },
+    "diarization_integration": {
+      "operation": "Diarization Integration",
+      "num_diarization_segments": 20,
+      "processing_time": 0.4081430435180664,
+      "segments_per_second": 49.00242774593487
+    }
+  }
+}

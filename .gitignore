@@ -1,0 +1,53 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated results
+transcription_results/*.txt
+transcription_results/*.json
+segmentation_output.json
+integrated_analysis_output.json
+complete_analysis_results.json
+
+# Large audio files
+test_audio/*.wav
+!test_audio/sample.wav
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Database
+*.db
+*.sqlite
+
+# Environment variables
+.env
+.env.local
