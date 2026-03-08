@@ -26,14 +26,17 @@ import {
   Clock
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useRole } from '../hooks/useRole';
+import { type NavItemId, rolePermissions } from '../utils/rolePermissions';
 
 interface LayoutProps {
   children: React.ReactNode;
-  onNavigate?: (page: 'dashboard' | 'live-dashboard' | 'transcription' | 'user-management' | 'alerts' | 'streams' | 'keywords' | 'settings' | 'logs') => void;
+  onNavigate?: (page: string) => void;
 }
 
 const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
   const { user, signOut } = useAuth();
+  const { canAccessNav, role } = useRole();
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,72 +44,94 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
   const [userProfileData, setUserProfileData] = useState<any>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
 
-  const navigationItems = [
+  // Full navigation item list — filtered by role below
+  const allNavigationItems = [
     {
-      id: 'dashboard',
+      id: 'dashboard' as NavItemId,
       label: 'Dashboard',
       icon: BarChart3,
-      path: '/',
+      path: '/dashboard',
       badge: null
     },
     {
-      id: 'live-dashboard',
+      id: 'supervisor-dashboard' as NavItemId,
+      label: 'Supervisor Dashboard',
+      icon: Shield,
+      path: '/supervisor-dashboard',
+      badge: null
+    },
+    {
+      id: 'analyst-dashboard' as NavItemId,
+      label: 'Analyst Dashboard',
+      icon: TrendingUp,
+      path: '/analyst-dashboard',
+      badge: null
+    },
+    {
+      id: 'viewer-dashboard' as NavItemId,
+      label: 'Viewer Dashboard',
+      icon: Eye,
+      path: '/viewer-dashboard',
+      badge: null
+    },
+    {
+      id: 'live-dashboard' as NavItemId,
       label: 'Live Operations',
       icon: Monitor,
       path: '/live-dashboard',
       badge: 'LIVE'
     },
     {
-      id: 'transcription',
+      id: 'transcription' as NavItemId,
       label: 'Speech Transcription',
       icon: FileText,
       path: '/transcription',
       badge: null
     },
     {
-      id: 'diarization',
+      id: 'diarization' as NavItemId,
       label: 'Speaker Diarization',
       icon: Users,
       path: '/diarization',
       badge: null
     },
     {
-      id: 'user-management',
+      id: 'user-management' as NavItemId,
       label: 'User Management',
       icon: Users,
       path: '/user-management',
       badge: null
     },
     {
-      id: 'alerts',
+      id: 'alerts' as NavItemId,
       label: 'Alert Manager',
       icon: AlertTriangle,
       path: '/alerts',
       badge: '4'
     },
     {
-      id: 'streams',
+      id: 'streams' as NavItemId,
       label: 'Stream Manager',
       icon: Camera,
       path: '/streams',
       badge: null
     },
     {
-      id: 'keywords',
+      id: 'keywords' as NavItemId,
       label: 'Keywords',
       icon: Hash,
       path: '/keywords',
       badge: null
     },
     {
-      id: 'settings',
+      id: 'settings' as NavItemId,
       label: 'Settings',
       icon: Settings,
       path: '/settings',
       badge: null
     },
     {
-      id: 'logs',
+      id: 'logs' as NavItemId,
       label: 'System Logs',
       icon: Activity,
       path: '/logs',
@@ -114,8 +139,11 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
     }
   ];
 
+  // Filter nav items based on the current user's role permissions
+  const navigationItems = allNavigationItems.filter(item => canAccessNav(item.id));
+
   const isActivePage = (path: string) => {
-    if (path === '/' && (location.pathname === '/' || location.pathname === '/dashboard')) {
+    if (path === '/dashboard' && (location.pathname === '/' || location.pathname === '/dashboard')) {
       return true;
     }
     return location.pathname === path;
@@ -178,7 +206,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">HAWK-EAR</h1>
-              <p className="text-xs text-slate-400">Admin Console</p>
+              <p className="text-xs text-slate-400">{rolePermissions[role].label} Console</p>
             </div>
           </div>
           <button
@@ -241,7 +269,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
                     <h1 className="text-2xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
                       HAWK-EAR
                     </h1>
-                    <p className="text-xs text-slate-400 font-medium">Admin Console</p>
+                    <p className="text-xs text-slate-400 font-medium">{rolePermissions[role].label} Console</p>
                   </div>
                 )}
               </div>
@@ -418,9 +446,9 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
                     </h3>
                     <p className="text-blue-400 font-medium mb-2">{userProfileData.email}</p>
                     <div className="flex items-center gap-4">
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ${userProfileData.role === 'Admin'
+                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ${userProfileData.role?.toLowerCase() === 'admin'
                           ? 'bg-red-500/20 text-red-400 border-red-500/30'
-                          : userProfileData.role === 'Analyst'
+                          : ['analyst', 'security_analyst'].includes(userProfileData.role?.toLowerCase())
                             ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
                             : 'bg-green-500/20 text-green-400 border-green-500/30'
                         }`}>
@@ -482,8 +510,9 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate }) => {
                         <label className="text-slate-400 text-sm">Role & Permissions</label>
                         <p className="text-white font-medium">{userProfileData.role}</p>
                         <p className="text-slate-400 text-xs mt-1">
-                          {userProfileData.role === 'Admin' ? 'Full system access' :
-                            userProfileData.role === 'Analyst' ? 'Analysis and monitoring access' :
+                          {userProfileData.role?.toLowerCase() === 'admin' ? 'Full system access' :
+                            ['analyst', 'security_analyst'].includes(userProfileData.role?.toLowerCase()) ? 'Analysis and monitoring access' :
+                            ['security_supervisor', 'supervisor'].includes(userProfileData.role?.toLowerCase()) ? 'Team oversight and alert management' :
                               'View-only access'}
                         </p>
                       </div>

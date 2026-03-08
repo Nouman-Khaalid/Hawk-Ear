@@ -1,5 +1,6 @@
 ﻿import { CheckCircle, Users, AlertTriangle, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useRole } from '../hooks/useRole';
 import EnhancedAdminDashboard from './EnhancedAdminDashboard';
 import { useEffect, useState } from 'react';
 
@@ -9,6 +10,7 @@ interface DashboardProps {
 
 export default function Dashboard({ }: DashboardProps) {
   const { user, loading } = useAuth();
+  const { isAdmin } = useRole();
   const [showWelcome, setShowWelcome] = useState(false);
 
   console.log('Dashboard rendering - User:', user, 'Loading:', loading);
@@ -53,7 +55,7 @@ export default function Dashboard({ }: DashboardProps) {
   }
 
   // Route admin users to the EnhancedAdminDashboard
-  if (user?.role === 'Admin') {
+  if (isAdmin()) {
     console.log('Rendering admin dashboard for user:', user.username);
     return (
       <div className="relative">

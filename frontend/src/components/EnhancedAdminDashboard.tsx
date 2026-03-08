@@ -117,7 +117,7 @@ export default function EnhancedAdminDashboard() {
           setStats({
             totalUsers: data.statistics.totalUsers || mappedUsers.length,
             activeUsers: data.statistics.activeUsers || mappedUsers.filter((u: any) => u.status === 'Active').length,
-            adminUsers: data.statistics.adminUsers || mappedUsers.filter((u: any) => u.role === 'Admin').length,
+            adminUsers: data.statistics.adminUsers || mappedUsers.filter((u: any) => u.role?.toLowerCase() === 'admin').length,
             pendingInvites: data.statistics.pendingInvites || 0
           });
         } else {
@@ -125,7 +125,7 @@ export default function EnhancedAdminDashboard() {
           setStats({
             totalUsers: mappedUsers.length,
             activeUsers: mappedUsers.filter((u: any) => u.status === 'Active').length,
-            adminUsers: mappedUsers.filter((u: any) => u.role === 'Admin').length,
+            adminUsers: mappedUsers.filter((u: any) => u.role?.toLowerCase() === 'admin').length,
             pendingInvites: 0
           });
         }

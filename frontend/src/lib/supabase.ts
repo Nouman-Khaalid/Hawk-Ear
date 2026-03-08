@@ -101,7 +101,7 @@ export interface User {
   username: string;
   fullName?: string;
   avatarUrl?: string;
-  role: 'Admin' | 'Analyst' | 'Viewer';
+  role: string;
   status: 'Active' | 'Inactive' | 'Suspended' | 'Locked';
   lastLogin?: string;
   createdAt: string;

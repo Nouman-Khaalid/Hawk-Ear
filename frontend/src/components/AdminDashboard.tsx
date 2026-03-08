@@ -158,10 +158,11 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   };
 
   const getRoleColor = (role: string) => {
-    switch (role) {
-      case 'Admin': return 'text-purple-200 bg-gradient-to-r from-purple-500/20 to-violet-500/20 border border-purple-500/30 shadow-lg shadow-purple-500/10';
-      case 'Analyst': return 'text-blue-200 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/10';
-      case 'Viewer': return 'text-emerald-200 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 shadow-lg shadow-emerald-500/10';
+    switch (role?.toLowerCase()) {
+      case 'admin': return 'text-purple-200 bg-gradient-to-r from-purple-500/20 to-violet-500/20 border border-purple-500/30 shadow-lg shadow-purple-500/10';
+      case 'analyst': case 'security_analyst': return 'text-blue-200 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/10';
+      case 'viewer': return 'text-emerald-200 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 shadow-lg shadow-emerald-500/10';
+      case 'security_supervisor': case 'supervisor': return 'text-orange-200 bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 shadow-lg shadow-orange-500/10';
       default: return 'text-slate-300 bg-slate-600/20 border border-slate-600/30';
     }
   };
@@ -453,9 +454,9 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                         </td>
                         <td className="px-8 py-6">
                           <span className={`inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 ${getRoleColor(user.role)}`}>
-                            {user.role === 'Admin' && <Crown className="w-3 h-3 mr-1" />}
-                            {user.role === 'Analyst' && <Eye className="w-3 h-3 mr-1" />}
-                            {user.role === 'Viewer' && <User className="w-3 h-3 mr-1" />}
+                            {user.role?.toLowerCase() === 'admin' && <Crown className="w-3 h-3 mr-1" />}
+                            {['analyst', 'security_analyst'].includes(user.role?.toLowerCase()) && <Eye className="w-3 h-3 mr-1" />}
+                            {user.role?.toLowerCase() === 'viewer' && <User className="w-3 h-3 mr-1" />}
                             {user.role}
                           </span>
                         </td>
@@ -488,14 +489,14 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                               <div className="absolute right-0 mt-2 w-56 bg-slate-700/95 backdrop-blur-xl border border-slate-600/50 rounded-2xl shadow-2xl z-20 overflow-hidden">
                                 <div className="p-2">
                                   <button
-                                    onClick={() => handleRoleUpdate(user.userId, user.role === 'Admin' ? 'Viewer' : 'Admin')}
+                                    onClick={() => handleRoleUpdate(user.userId, user.role?.toLowerCase() === 'admin' ? 'Viewer' : 'Admin')}
                                     className="flex items-center w-full text-left px-4 py-3 text-sm text-slate-300 hover:bg-slate-600/50 hover:text-white rounded-xl transition-all duration-200 group/item"
                                   >
                                     <div className="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center mr-3 group-hover/item:bg-purple-500/30 transition-colors">
                                       <Crown className="w-4 h-4 text-purple-400" />
                                     </div>
                                     <div>
-                                      <p className="font-medium">{user.role === 'Admin' ? 'Demote to Viewer' : 'Promote to Admin'}</p>
+                                      <p className="font-medium">{user.role?.toLowerCase() === 'admin' ? 'Demote to Viewer' : 'Promote to Admin'}</p>
                                       <p className="text-xs text-slate-400">Change user permissions</p>
                                     </div>
                                   </button>

@@ -1,4 +1,5 @@
 import { API_BASE_URL, API_ENDPOINTS, type ApiResponse } from './supabase';
+import { normalizeRole } from '../utils/rolePermissions';
 
 // Token management
 class TokenManager {
@@ -121,9 +122,10 @@ export class AuthService {
 
       // Transform the backend user structure to match frontend expectations
       if (response.data.user) {
+        const rawRole = response.data.user.userType || response.data.user.role?.roleName || response.data.user.role;
         const transformedUser = {
           ...response.data.user,
-          role: response.data.user.userType || response.data.user.role?.roleName || response.data.user.role,
+          role: normalizeRole(rawRole),
           fullName: response.data.user.fullName || `${response.data.user.firstName || ''} ${response.data.user.lastName || ''}`.trim() || response.data.user.username
         };
         
@@ -169,9 +171,10 @@ export class AuthService {
     
     if (response.success && response.data) {
       // Transform the backend user structure to match frontend expectations
+      const rawProfileRole = response.data.userType || response.data.role?.roleName || response.data.role;
       const transformedUser = {
         ...response.data,
-        role: response.data.userType || response.data.role?.roleName || response.data.role,
+        role: normalizeRole(rawProfileRole),
         fullName: response.data.fullName || `${response.data.firstName || ''} ${response.data.lastName || ''}`.trim() || response.data.username
       };
       

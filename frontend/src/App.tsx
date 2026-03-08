@@ -1,6 +1,6 @@
 import { AuthProvider, useAuth } from './context/AuthContext';
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import LoginPage from './components/LoginPage';
 import Dashboard from './components/Dashboard';
@@ -14,6 +14,11 @@ import SystemSettings from './components/SystemSettings';
 import SystemLogs from './components/SystemLogs';
 import { TranscriptionDashboard } from './components/TranscriptionDashboard';
 import DiarizationDashboard from './components/DiarizationDashboard';
+import SupervisorDashboard from './components/SupervisorDashboard';
+import AnalystDashboard from './components/AnalystDashboard';
+import ViewerDashboard from './components/ViewerDashboard';
+import { useRole } from './hooks/useRole';
+import { type NavItemId } from './utils/rolePermissions';
 
 // ─── Global Error Boundary ────────────────────────────────────────────────────
 // Catches any unhandled component crash and shows a friendly error instead of
@@ -62,7 +67,22 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, Error
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-type PageType = 'dashboard' | 'live-dashboard' | 'transcription' | 'diarization' | 'user-management' | 'alerts' | 'streams' | 'keywords' | 'settings' | 'logs';
+type PageType = 'dashboard' | 'live-dashboard' | 'transcription' | 'diarization' | 'user-management' | 'alerts' | 'streams' | 'keywords' | 'settings' | 'logs' | 'supervisor-dashboard' | 'analyst-dashboard' | 'viewer-dashboard';
+
+// ─── Route guard: checks if user's role can access a nav item ────────────────
+function RoleGuard({ navId, children }: { navId: NavItemId; children: React.ReactNode }) {
+  const { canAccessNav, defaultRoute } = useRole();
+  if (!canAccessNav(navId)) {
+    return <Navigate to={defaultRoute} replace />;
+  }
+  return <>{children}</>;
+}
+
+// ─── Redirect "/" to the correct dashboard for the user's role ────────────────
+function RoleRedirect() {
+  const { defaultRoute } = useRole();
+  return <Navigate to={defaultRoute} replace />;
+}
 
 function AppContent() {
   const { user, loading, authenticated } = useAuth();
@@ -93,17 +113,28 @@ function AppContent() {
       <div className="animate-fade-in">
         <Layout onNavigate={handleNavigate}>
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/live-dashboard" element={<LiveDashboard />} />
-            <Route path="/transcription" element={<TranscriptionDashboard />} />
-            <Route path="/diarization" element={<DiarizationDashboard />} />
-            <Route path="/user-management" element={<UserManagement />} />
-            <Route path="/alerts" element={<AlertManager />} />
-            <Route path="/streams" element={<StreamManager />} />
-            <Route path="/keywords" element={<KeywordManager />} />
-            <Route path="/settings" element={<SystemSettings onNavigate={handleNavigate} />} />
-            <Route path="/logs" element={<SystemLogs onNavigate={handleNavigate} />} />
+            {/* Root redirects to role-appropriate dashboard */}
+            <Route path="/" element={<RoleRedirect />} />
+
+            {/* Admin routes (existing) */}
+            <Route path="/dashboard" element={<RoleGuard navId="dashboard"><Dashboard /></RoleGuard>} />
+            <Route path="/live-dashboard" element={<RoleGuard navId="live-dashboard"><LiveDashboard /></RoleGuard>} />
+            <Route path="/transcription" element={<RoleGuard navId="transcription"><TranscriptionDashboard /></RoleGuard>} />
+            <Route path="/diarization" element={<RoleGuard navId="diarization"><DiarizationDashboard /></RoleGuard>} />
+            <Route path="/user-management" element={<RoleGuard navId="user-management"><UserManagement /></RoleGuard>} />
+            <Route path="/alerts" element={<RoleGuard navId="alerts"><AlertManager /></RoleGuard>} />
+            <Route path="/streams" element={<RoleGuard navId="streams"><StreamManager /></RoleGuard>} />
+            <Route path="/keywords" element={<RoleGuard navId="keywords"><KeywordManager /></RoleGuard>} />
+            <Route path="/settings" element={<RoleGuard navId="settings"><SystemSettings onNavigate={handleNavigate} /></RoleGuard>} />
+            <Route path="/logs" element={<RoleGuard navId="logs"><SystemLogs onNavigate={handleNavigate} /></RoleGuard>} />
+
+            {/* Role-specific dashboards */}
+            <Route path="/supervisor-dashboard" element={<RoleGuard navId="supervisor-dashboard"><SupervisorDashboard /></RoleGuard>} />
+            <Route path="/analyst-dashboard" element={<RoleGuard navId="analyst-dashboard"><AnalystDashboard /></RoleGuard>} />
+            <Route path="/viewer-dashboard" element={<RoleGuard navId="viewer-dashboard"><ViewerDashboard /></RoleGuard>} />
+
+            {/* Catch-all: redirect unknown routes to role default */}
+            <Route path="*" element={<RoleRedirect />} />
           </Routes>
         </Layout>
       </div>

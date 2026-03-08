@@ -116,12 +116,14 @@ const UserManagement: React.FC<UserManagementProps> = () => {
 
   // Helper functions for styling
   const getRoleColor = (role: string): string => {
-    switch (role) {
-      case 'Admin':
+    switch (role?.toLowerCase()) {
+      case 'admin':
         return 'bg-gradient-to-r from-red-500 to-pink-500 text-white';
-      case 'Analyst':
+      case 'analyst': case 'security_analyst':
         return 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white';
-      case 'Viewer':
+      case 'security_supervisor': case 'supervisor':
+        return 'bg-gradient-to-r from-orange-500 to-amber-500 text-white';
+      case 'viewer':
         return 'bg-gradient-to-r from-gray-500 to-slate-500 text-white';
       default:
         return 'bg-gray-500 text-white';
@@ -147,7 +149,7 @@ const UserManagement: React.FC<UserManagementProps> = () => {
   const userStats = {
     total: users.length,
     active: users.filter(u => u.status === 'Active').length,
-    admins: users.filter(u => u.role === 'Admin').length,
+    admins: users.filter(u => u.role?.toLowerCase() === 'admin').length,
     inactive: users.filter(u => u.status === 'Inactive').length
   };
 
