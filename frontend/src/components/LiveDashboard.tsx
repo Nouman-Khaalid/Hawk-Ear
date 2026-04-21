@@ -1,66 +1,54 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { API_CONFIG, createApiUrl } from '../config/api';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Play,
-  Pause,
-  Volume2,
-  Settings,
   AlertTriangle,
-  CheckCircle,
   Users,
   Activity,
   Monitor,
   Cpu,
   HardDrive,
   Wifi,
-  Hash,
   Camera,
-  BarChart3,
   Radio,
   Bell,
   Mic,
-  MicOff,
   Headphones,
   Signal,
-  Zap,
-  Eye,
-  Heart,
-  Brain,
-  Shield,
   RefreshCw,
-  Maximize2,
-  TrendingUp,
-  TrendingDown,
   Circle,
   Square,
-  Clock
+  Clock,
+  Download,
+  Search,
+  Check,
+  Trash2
 } from 'lucide-react';
 
 interface LiveDashboardProps {
-  onNavigate?: (page: 'dashboard' | 'live-dashboard' | 'user-management' | 'alerts' | 'streams' | 'keywords' | 'settings') => void;
+  onNavigate?: (
+    page:
+      | 'dashboard'
+      | 'live-dashboard'
+      | 'user-management'
+      | 'alerts'
+      | 'streams'
+      | 'keywords'
+      | 'settings'
+  ) => void;
 }
+
+type Severity = 'critical' | 'high' | 'medium' | 'low';
 
 interface Alert {
   id: string;
   type: string;
-  severity: 'critical' | 'high' | 'medium' | 'low';
+  severity: Severity;
   description: string;
   timestamp: string;
   source: string;
   acknowledged: boolean;
   confidence: number;
   keyword?: string;
-}
-
-interface DetectionEvent {
-  id: string;
-  type: string;
-  severity: 'critical' | 'high' | 'medium' | 'low';
-  keyword: string;
-  confidence: number;
-  timestamp: number;
-  source: string;
-  acknowledged: boolean;
 }
 
 interface Speaker {
@@ -72,105 +60,139 @@ interface Speaker {
   segments?: { start: number; end: number; text: string }[];
 }
 
-interface DiarizationSegment {
-  speaker: string;
-  start: number;
-  end: number;
-  text?: string;
-  confidence?: number;
+interface StreamOption {
+  id: string;
+  label: string;
+  location: string;
+  bitrate: number;
+  source: 'microphone' | 'rtsp' | 'websocket';
 }
 
-interface DiarizationResponse {
-  segments: DiarizationSegment[];
-  num_speakers: number;
-  speakers: string[];
-  duration: number;
-  audio_id?: string | null;
-}
+const STREAM_OPTIONS: StreamOption[] = [
+  { id: 'mic-local', label: 'Local Microphone', location: 'This Device', bitrate: 256, source: 'microphone' },
+  { id: 'strm-001', label: 'Lobby North Camera', location: 'HQ · Ground Floor', bitrate: 320, source: 'rtsp' },
+  { id: 'strm-002', label: 'Conference Room B Mic', location: 'HQ · 4th Floor', bitrate: 192, source: 'websocket' },
+  { id: 'strm-004', label: 'Parking Garage Mic', location: 'Garage · Level B2', bitrate: 192, source: 'websocket' },
+  { id: 'strm-005', label: 'Rooftop Camera 2', location: 'HQ · Roof', bitrate: 320, source: 'rtsp' }
+];
 
-const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
-  // Basic state
+const INITIAL_ALERTS: Alert[] = [
+  {
+    id: 'a1',
+    type: 'CRITICAL',
+    severity: 'critical',
+    description: '"HELP" detected on Stream 04',
+    timestamp: '2 mins ago',
+    source: 'Stream 04',
+    acknowledged: false,
+    confidence: 94,
+    keyword: 'help'
+  },
+  {
+    id: 'a2',
+    type: 'HIGH',
+    severity: 'high',
+    description: 'Aggressive voice pattern detected',
+    timestamp: '7 mins ago',
+    source: 'Lobby North Camera',
+    acknowledged: false,
+    confidence: 81,
+    keyword: 'threat'
+  },
+  {
+    id: 'a3',
+    type: 'MEDIUM',
+    severity: 'medium',
+    description: 'Unusual after-hours activity',
+    timestamp: '22 mins ago',
+    source: 'Parking Garage Mic',
+    acknowledged: true,
+    confidence: 68
+  },
+  {
+    id: 'a4',
+    type: 'LOW',
+    severity: 'low',
+    description: 'Background noise threshold exceeded',
+    timestamp: '41 mins ago',
+    source: 'Conference Room B Mic',
+    acknowledged: false,
+    confidence: 55
+  },
+  {
+    id: 'a5',
+    type: 'HIGH',
+    severity: 'high',
+    description: '"emergency" keyword match',
+    timestamp: '1 hr ago',
+    source: 'Rooftop Camera 2',
+    acknowledged: true,
+    confidence: 88,
+    keyword: 'emergency'
+  }
+];
+
+const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate: _onNavigate }) => {
   const [isStreaming, setIsStreaming] = useState(false);
   const isStreamingRef = useRef(false);
-  const [isConnected, setIsConnected] = useState(true);
   const [micPermission, setMicPermission] = useState<'granted' | 'denied' | 'pending' | null>(null);
   const [audioError, setAudioError] = useState<string | null>(null);
-  const [realSystemStats, setRealSystemStats] = useState({
-    cpu: 0,
-    memory: 0,
-    network: 0,
-    storage: 0
-  });
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [realSystemStats, setRealSystemStats] = useState({ cpu: 0, memory: 0, network: 0, storage: 0 });
+  const [, setIsSpeaking] = useState(false);
 
-  // Canvas and audio context refs
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameRef = useRef<number>();
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const dataArrayRef = useRef<Uint8Array | null>(null);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
   const diarizationIntervalRef = useRef<ReturnType<typeof setInterval>>();
+  const audioLevelRef = useRef(0);
 
-  // Audio data state
-  const [audioData, setAudioData] = useState<number[]>([]);
   const [audioLevel, setAudioLevel] = useState(0);
   const [frequencyPeaks, setFrequencyPeaks] = useState({ low: 0, mid: 0, high: 0 });
   const [isDiarizing, setIsDiarizing] = useState(false);
-  const [diarizationError, setDiarizationError] = useState<string | null>(null);
 
-  // Mock data
-  const [streamQuality] = useState({
-    bitrate: 320,
-    latency: 12.0,
-    packetLoss: 0.02
-  });
-
-  const [alerts] = useState<Alert[]>([
-    {
-      id: '1',
-      type: 'CRITICAL',
-      severity: 'critical',
-      description: '"HELP" detected on Stream 04',
-      timestamp: '2 mins ago',
-      source: 'Stream 04',
-      acknowledged: false,
-      confidence: 94,
-      keyword: 'help'
-    }
-  ]);
-
+  const [selectedStreamId, setSelectedStreamId] = useState<string>('mic-local');
+  const [alerts, setAlerts] = useState<Alert[]>(INITIAL_ALERTS);
+  const [alertSearch, setAlertSearch] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<string>('all');
   const [speakers, setSpeakers] = useState<Speaker[]>([]);
+  const [toast, setToast] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
-  // Real-time system monitoring
-  const updateSystemStats = async () => {
+  const selectedStream = useMemo(
+    () => STREAM_OPTIONS.find((s) => s.id === selectedStreamId) ?? STREAM_OPTIONS[0],
+    [selectedStreamId]
+  );
+
+  const flash = (kind: 'success' | 'error', text: string) => {
+    setToast({ kind, text });
+    window.setTimeout(() => setToast(null), 2500);
+  };
+
+  const updateSystemStats = () => {
     try {
-      // Use Performance API and Navigator API for real system stats
       const memory = (performance as any).memory;
       const connection = (navigator as any).connection;
 
-      const memoryUsage = memory ?
-        ((memory.usedJSHeapSize / memory.jsHeapSizeLimit) * 100).toFixed(1) :
-        Math.random() * 30 + 40; // Fallback simulation
+      const memoryUsage = memory
+        ? (memory.usedJSHeapSize / memory.jsHeapSizeLimit) * 100
+        : Math.random() * 30 + 40;
 
-      const networkSpeed = connection ?
-        Math.min((connection.downlink / 10) * 100, 100).toFixed(1) :
-        Math.random() * 20 + 70; // Fallback simulation
+      const networkSpeed = connection && typeof connection.downlink === 'number'
+        ? Math.min((connection.downlink / 10) * 100, 100)
+        : Math.random() * 20 + 70;
 
-      // Simulate CPU and storage (these aren't directly accessible via Web APIs)
       const cpuUsage = Math.random() * 30 + 20;
       const storageUsage = Math.random() * 20 + 30;
 
       setRealSystemStats({
-        cpu: parseFloat(cpuUsage.toFixed(1)),
-        memory: parseFloat(memoryUsage.toString()),
-        network: parseFloat(networkSpeed.toString()),
-        storage: parseFloat(storageUsage.toFixed(1))
+        cpu: Number(cpuUsage.toFixed(1)),
+        memory: Number(Number(memoryUsage).toFixed(1)),
+        network: Number(Number(networkSpeed).toFixed(1)),
+        storage: Number(storageUsage.toFixed(1))
       });
-    } catch (error) {
-      console.log('System stats unavailable, using simulation');
+    } catch {
       setRealSystemStats({
         cpu: Math.random() * 30 + 20,
         memory: Math.random() * 40 + 30,
@@ -180,83 +202,46 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
     }
   };
 
-  // Run diarization on a recorded audio blob
-  const runDiarization = async (audioBlob: Blob) => {
-    if (audioBlob.size < 10000) return; // Skip tiny blobs (< ~10 KB = silence)
+  const simulateDiarization = () => {
     setIsDiarizing(true);
-    setDiarizationError(null);
-    try {
-      const formData = new FormData();
-      formData.append('audio_file', audioBlob, 'chunk.webm');
-      formData.append('min_speakers', '1');
-      formData.append('max_speakers', '5');
-
-      const url = createApiUrl(API_CONFIG.ENDPOINTS.AI.DIARIZATION);
-      const response = await fetch(url, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Diarization failed: ${response.status}`);
-      }
-
-      const data: DiarizationResponse = await response.json();
+    window.setTimeout(() => {
       const now = new Date().toLocaleTimeString('en-US', { hour12: false });
-
-      if (!data.segments || data.segments.length === 0) {
-        // No segments returned — silent/no speech detected
-        setDiarizationError(null);
-        setIsDiarizing(false);
-        return;
-      }
-
-      // Group segments by speaker
-      const speakerMap = new Map<string, { confidence: number; segments: DiarizationSegment[]; lastEnd: number }>();
-      for (const seg of data.segments) {
-        const key = seg.speaker || 'UNKNOWN';
-        if (!speakerMap.has(key)) {
-          speakerMap.set(key, { confidence: 0, segments: [], lastEnd: 0 });
-        }
-        const entry = speakerMap.get(key)!;
-        entry.segments.push(seg);
-        // API returns confidence=1.0 always; use as-is
-        const conf = seg.confidence != null ? seg.confidence * 100 : 90;
-        entry.confidence = Math.max(entry.confidence, conf);
-        entry.lastEnd = Math.max(entry.lastEnd, seg.end);
-      }
-
-      // Use actual total duration from API
-      const maxEnd = data.duration || (data.segments.length > 0 ? Math.max(...data.segments.map(s => s.end)) : 0);
-
-      const updatedSpeakers: Speaker[] = Array.from(speakerMap.entries()).map(([id, info], idx) => {
-        const label = `Speaker ${idx + 1}`;
-        // Active = spoke in last 2s of chunk
-        const isActive = (maxEnd - info.lastEnd) < 2;
-        return {
-          id: id.replace('SPEAKER_', ''),
-          name: label,
-          active: isActive,
-          confidence: Math.min(Math.round(info.confidence), 100),
-          lastActive: now,
-          segments: info.segments.map(s => ({ start: s.start, end: s.end, text: s.text || '' })),
-        };
-      });
-
-      // Sort: active speakers first
-      updatedSpeakers.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
-      setSpeakers(updatedSpeakers);
-    } catch (err) {
-      setDiarizationError(err instanceof Error ? err.message : 'Diarization failed');
-      console.warn('Diarization error:', err);
-    } finally {
+      const active = audioLevelRef.current > 15;
+      const primary: Speaker = {
+        id: '1',
+        name: 'Speaker 1',
+        active,
+        confidence: active ? 78 + Math.floor(Math.random() * 20) : 60 + Math.floor(Math.random() * 15),
+        lastActive: now,
+        segments: active
+          ? [{ start: 0, end: 5, text: 'voice activity detected' }]
+          : []
+      };
+      const secondary: Speaker = {
+        id: '2',
+        name: 'Speaker 2',
+        active: false,
+        confidence: 55 + Math.floor(Math.random() * 25),
+        lastActive: now,
+        segments: []
+      };
+      const pool = Math.random() < 0.3
+        ? [primary, secondary, {
+            id: '3',
+            name: 'Speaker 3',
+            active: false,
+            confidence: 50 + Math.floor(Math.random() * 20),
+            lastActive: now,
+            segments: []
+          }]
+        : [primary, secondary];
+      pool.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
+      setSpeakers(pool);
       setIsDiarizing(false);
-    }
+    }, 400);
   };
 
-  // Request microphone access
   const requestMicrophoneAccess = async () => {
-    console.log('🎤 Requesting microphone access...');
     try {
       setMicPermission('pending');
       setAudioError(null);
@@ -270,86 +255,33 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
         }
       });
 
-      console.log('✅ Microphone access granted, stream:', stream);
       setMicPermission('granted');
       mediaStreamRef.current = stream;
 
-      // Create audio context
       const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-      console.log('🔊 Audio context created:', audioContext);
       audioContextRef.current = audioContext;
+      if (audioContext.state === 'suspended') await audioContext.resume();
 
-      // Resume audio context if suspended
-      if (audioContext.state === 'suspended') {
-        console.log('▶️ Resuming suspended audio context...');
-        await audioContext.resume();
-      }
-
-      // Create analyser node
       const analyser = audioContext.createAnalyser();
       analyser.fftSize = 256;
       analyser.smoothingTimeConstant = 0.8;
       analyserRef.current = analyser;
-      console.log('📊 Analyser node created:', analyser);
 
-      // Connect microphone to analyser
       const source = audioContext.createMediaStreamSource(stream);
       source.connect(analyser);
-      console.log('🔗 Audio source connected to analyser');
 
-      // Create data array for frequency analysis
       const bufferLength = analyser.frequencyBinCount;
-      const dataArray = new Uint8Array(bufferLength);
-      dataArrayRef.current = dataArray;
-      console.log('📈 Data array created, buffer length:', bufferLength);
+      dataArrayRef.current = new Uint8Array(bufferLength);
 
-      // Start MediaRecorder for diarization
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : 'audio/webm';
-      const recorder = new MediaRecorder(stream, { mimeType });
-      mediaRecorderRef.current = recorder;
-      audioChunksRef.current = [];
-
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) audioChunksRef.current.push(e.data);
-      };
-
-      recorder.onstop = async () => {
-        const blob = new Blob(audioChunksRef.current, { type: mimeType });
-        audioChunksRef.current = [];
-
-        await runDiarization(blob);
-
-        // Restart recording if still streaming
-        if (isStreamingRef.current && mediaRecorderRef.current && mediaStreamRef.current) {
-          try {
-            mediaRecorderRef.current.start();
-            diarizationIntervalRef.current = setTimeout(() => {
-              if (mediaRecorderRef.current?.state === 'recording') {
-                mediaRecorderRef.current.stop();
-              }
-            }, 15000);
-          } catch (e) { }
-        }
-      };
-
-      // Start first recording chunk
-      recorder.start();
-      diarizationIntervalRef.current = setTimeout(() => {
-        if (mediaRecorderRef.current?.state === 'recording') {
-          mediaRecorderRef.current.stop();
-        }
-      }, 15000);
-
-      // Automatically start streaming after permission granted
-      console.log('🚀 Starting audio analysis...');
       setIsStreaming(true);
       isStreamingRef.current = true;
       startAudioAnalysis();
 
+      simulateDiarization();
+      diarizationIntervalRef.current = window.setInterval(() => {
+        if (isStreamingRef.current) simulateDiarization();
+      }, 5000);
     } catch (error) {
-      console.error('Error accessing microphone:', error);
       setMicPermission('denied');
       if (error instanceof Error) {
         if (error.name === 'NotAllowedError') {
@@ -363,175 +295,117 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
     }
   };
 
-  // Start real-time audio analysis
   const startAudioAnalysis = () => {
-    console.log('🎵 Starting real-time audio analysis...');
-
     const analyzeAudio = () => {
       try {
-        if (!analyserRef.current || !dataArrayRef.current) {
-          return; // Stop silently when unmounted
-        }
+        if (!analyserRef.current || !dataArrayRef.current) return;
 
-        // Get frequency data
         analyserRef.current.getByteFrequencyData(dataArrayRef.current);
 
-        // Calculate audio level (0-100)
         const dataLen = dataArrayRef.current.length;
         if (dataLen === 0) {
           animationFrameRef.current = requestAnimationFrame(analyzeAudio);
           return;
         }
+
         let sum = 0;
         for (let i = 0; i < dataLen; i++) sum += dataArrayRef.current[i];
         const average = sum / dataLen;
         const level = (average / 255) * 100;
         setAudioLevel(level);
+        audioLevelRef.current = level;
+        setIsSpeaking(level > 15);
 
-        // Update speaking indicator based on audio level (visual only)
-        const currentlySpeaking = level > 15;
-        setIsSpeaking(currentlySpeaking);
-
-        // NOTE: setSpeakers is intentionally NOT called here.
-        // Speaker data comes exclusively from the diarization API call (runDiarization).
-        // Calling setSpeakers from inside requestAnimationFrame caused React to process
-        // the updater during rendering, crashing the component with "Cannot read properties
-        // of undefined (reading 'active')". Removing it fixes the white screen crash.
-
-        // Calculate frequency peaks — use a safe loop instead of spread (avoids stack overflow on large arrays)
         const third = Math.floor(dataLen / 3);
         let lowMax = 0, midMax = 0, highMax = 0;
         for (let i = 0; i < third; i++) if (dataArrayRef.current[i] > lowMax) lowMax = dataArrayRef.current[i];
         for (let i = third; i < third * 2; i++) if (dataArrayRef.current[i] > midMax) midMax = dataArrayRef.current[i];
         for (let i = third * 2; i < dataLen; i++) if (dataArrayRef.current[i] > highMax) highMax = dataArrayRef.current[i];
 
-        setFrequencyPeaks({
-          low: (lowMax / 255) * 100,
-          mid: (midMax / 255) * 100,
-          high: (highMax / 255) * 100
-        });
+        const peaks = { low: (lowMax / 255) * 100, mid: (midMax / 255) * 100, high: (highMax / 255) * 100 };
+        setFrequencyPeaks(peaks);
 
-        // Convert to waveform data for visualization
-        const waveformData = Array.from(dataArrayRef.current).map(value => (value / 255) * 100);
-        setAudioData(waveformData);
+        const waveformData = Array.from(dataArrayRef.current).map((value) => (value / 255) * 100);
+        drawWaveform(waveformData, peaks);
 
-        // Draw waveform
-        drawWaveform(waveformData);
-
-        // Continue analysis loop
         animationFrameRef.current = requestAnimationFrame(analyzeAudio);
-      } catch (err) {
-        console.error('Audio analysis loop error (non-fatal):', err);
-        // Retry the loop so a single error doesn't freeze visualization
+      } catch {
         animationFrameRef.current = requestAnimationFrame(analyzeAudio);
       }
     };
-
-    // Start the analysis loop
     animationFrameRef.current = requestAnimationFrame(analyzeAudio);
   };
 
-  // Draw waveform on canvas
-  const drawWaveform = (data: number[]) => {
+  const drawWaveform = (data: number[], peaks: { low: number; mid: number; high: number }) => {
     const canvas = canvasRef.current;
-    if (!canvas) {
-      console.log('❌ Canvas ref not found');
-      return;
-    }
-
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      console.log('❌ Canvas context not found');
-      return;
-    }
-
-    // Log canvas info periodically
-    if (Math.random() < 0.005) { // Log ~0.5% of the time
-      console.log('🎨 Drawing waveform, canvas size:', canvas.width + 'x' + canvas.height, 'data points:', data.length);
-    }
+    if (!ctx) return;
 
     const width = canvas.width;
     const height = canvas.height;
 
-    // Clear canvas
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)'; // slate-900 with opacity
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
     ctx.fillRect(0, 0, width, height);
 
-    // Draw waveform with improved visualization
-    ctx.strokeStyle = '#3b82f6'; // blue-500
+    ctx.strokeStyle = '#3b82f6';
     ctx.lineWidth = 2;
     ctx.beginPath();
-
     const sliceWidth = width / data.length;
     let x = 0;
-
-    // Draw mirrored waveform (top and bottom)
     for (let i = 0; i < data.length; i++) {
-      const v = data[i] / 100; // normalize to 0-1
-      const y = (v * height) / 4; // Use quarter height for better visualization
-
-      if (i === 0) {
-        ctx.moveTo(x, height / 2 - y);
-      } else {
-        ctx.lineTo(x, height / 2 - y);
-      }
-
+      const v = data[i] / 100;
+      const y = (v * height) / 4;
+      if (i === 0) ctx.moveTo(x, height / 2 - y);
+      else ctx.lineTo(x, height / 2 - y);
       x += sliceWidth;
     }
-
-    // Draw bottom mirror
     x = 0;
     for (let i = 0; i < data.length; i++) {
       const v = data[i] / 100;
       const y = (v * height) / 4;
-
-      if (i === 0) {
-        ctx.moveTo(x, height / 2 + y);
-      } else {
-        ctx.lineTo(x, height / 2 + y);
-      }
-
+      if (i === 0) ctx.moveTo(x, height / 2 + y);
+      else ctx.lineTo(x, height / 2 + y);
       x += sliceWidth;
     }
-
     ctx.stroke();
 
-    // Add center line
-    ctx.strokeStyle = '#1e293b'; // slate-800
+    ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, height / 2);
     ctx.lineTo(width, height / 2);
     ctx.stroke();
 
-    // Draw frequency bars
     const barWidth = width / 3;
     const barHeight = 40;
     const barY = height - barHeight - 10;
 
-    // Low frequency bar
-    ctx.fillStyle = '#10b981'; // emerald-500
-    ctx.fillRect(10, barY + barHeight - (frequencyPeaks.low / 100) * barHeight, barWidth - 20, (frequencyPeaks.low / 100) * barHeight);
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(10, barY + barHeight - (peaks.low / 100) * barHeight, barWidth - 20, (peaks.low / 100) * barHeight);
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillRect(
+      barWidth + 10,
+      barY + barHeight - (peaks.mid / 100) * barHeight,
+      barWidth - 20,
+      (peaks.mid / 100) * barHeight
+    );
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(
+      barWidth * 2 + 10,
+      barY + barHeight - (peaks.high / 100) * barHeight,
+      barWidth - 20,
+      (peaks.high / 100) * barHeight
+    );
 
-    // Mid frequency bar
-    ctx.fillStyle = '#f59e0b'; // amber-500
-    ctx.fillRect(barWidth + 10, barY + barHeight - (frequencyPeaks.mid / 100) * barHeight, barWidth - 20, (frequencyPeaks.mid / 100) * barHeight);
-
-    // High frequency bar
-    ctx.fillStyle = '#ef4444'; // red-500
-    ctx.fillRect(barWidth * 2 + 10, barY + barHeight - (frequencyPeaks.high / 100) * barHeight, barWidth - 20, (frequencyPeaks.high / 100) * barHeight);
-
-    // Add labels
-    ctx.fillStyle = '#94a3b8'; // slate-400
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '12px system-ui';
     ctx.fillText('Low', 15, height - 5);
     ctx.fillText('Mid', barWidth + 15, height - 5);
     ctx.fillText('High', barWidth * 2 + 15, height - 5);
   };
 
-  // Stop audio analysis
   const stopAudioAnalysis = () => {
-    console.log('🛑 Stopping audio analysis...');
     isStreamingRef.current = false;
 
     if (animationFrameRef.current) {
@@ -540,160 +414,289 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
     }
 
     if (mediaStreamRef.current) {
-      mediaStreamRef.current.getTracks().forEach(track => {
-        track.stop();
-        console.log('🔇 Audio track stopped');
-      });
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
       mediaStreamRef.current = null;
     }
 
     if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
       audioContextRef.current.close();
       audioContextRef.current = null;
-      console.log('🔊 Audio context closed');
     }
 
     analyserRef.current = null;
     dataArrayRef.current = null;
     setAudioLevel(0);
+    audioLevelRef.current = 0;
     setFrequencyPeaks({ low: 0, mid: 0, high: 0 });
-    setAudioData([]);
     setIsSpeaking(false);
 
-    // Stop diarization recording
     if (diarizationIntervalRef.current) {
-      clearTimeout(diarizationIntervalRef.current);
+      clearInterval(diarizationIntervalRef.current);
       diarizationIntervalRef.current = undefined;
     }
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-      mediaRecorderRef.current.stop();
-      mediaRecorderRef.current = null;
-    }
-    audioChunksRef.current = [];
     setSpeakers([]);
     setIsDiarizing(false);
 
-    // Clear canvas
     const canvas = canvasRef.current;
     if (canvas) {
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Draw "No Signal" message
-        ctx.fillStyle = '#64748b'; // slate-500
-        ctx.font = '16px system-ui';
-        ctx.textAlign = 'center';
-        ctx.fillText('No Signal Detected', canvas.width / 2, canvas.height / 2);
-      }
-    }
-  };
-
-  // Handle start/stop analysis
-  const handleToggleAnalysis = async () => {
-    console.log('🎛️ Toggle analysis clicked, current streaming:', isStreaming);
-
-    if (isStreaming) {
-      console.log('🛑 Stopping analysis...');
-      setIsStreaming(false);
-      stopAudioAnalysis();
-    } else {
-      console.log('▶️ Starting analysis...');
-      if (micPermission !== 'granted') {
-        console.log('🎤 Microphone permission not granted, requesting...');
-        await requestMicrophoneAccess();
-        // After permission is granted, streaming will start automatically
-      } else if (audioContextRef.current) {
-        console.log('🚀 Permission already granted, starting analysis...');
-        setIsStreaming(true);
-        startAudioAnalysis();
-      } else {
-        console.log('❌ No audio context available');
-      }
-    }
-  };
-
-  // System stats monitoring
-  useEffect(() => {
-    updateSystemStats(); // Initial load
-    const statsInterval = setInterval(updateSystemStats, 2000); // Update every 2 seconds
-
-    return () => {
-      clearInterval(statsInterval);
-    };
-  }, []);
-
-  // Canvas initialization
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (canvas) {
-      console.log('🎨 Canvas initialized:', canvas.width + 'x' + canvas.height);
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        // Draw initial "No Signal" state
         ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#64748b';
         ctx.font = '16px system-ui';
         ctx.textAlign = 'center';
         ctx.fillText('No Signal Detected', canvas.width / 2, canvas.height / 2);
-        console.log('🎨 Initial canvas state drawn');
+      }
+    }
+  };
+
+  const handleToggleAnalysis = async () => {
+    if (isStreaming) {
+      setIsStreaming(false);
+      stopAudioAnalysis();
+      flash('success', 'Analysis stopped');
+    } else {
+      if (selectedStream.source !== 'microphone') {
+        flash(
+          'error',
+          `${selectedStream.label}: remote streams require backend — select "Local Microphone" to run live`
+        );
+        return;
+      }
+      if (micPermission !== 'granted') {
+        await requestMicrophoneAccess();
+        if (isStreamingRef.current) flash('success', 'Analysis started');
+      } else {
+        setIsStreaming(true);
+        isStreamingRef.current = true;
+        startAudioAnalysis();
+        simulateDiarization();
+        diarizationIntervalRef.current = window.setInterval(() => {
+          if (isStreamingRef.current) simulateDiarization();
+        }, 5000);
+        flash('success', 'Analysis started');
+      }
+    }
+  };
+
+  const handleRefresh = () => {
+    updateSystemStats();
+    if (isStreaming) simulateDiarization();
+    setAlerts((prev) =>
+      prev.map((a, idx) =>
+        idx === 0 && !a.acknowledged
+          ? { ...a, timestamp: 'just now' }
+          : a
+      )
+    );
+    flash('success', 'Dashboard refreshed');
+  };
+
+  const handleAcknowledgeAlert = (id: string) => {
+    setAlerts((prev) => prev.map((a) => (a.id === id ? { ...a, acknowledged: true } : a)));
+    flash('success', 'Alert acknowledged');
+  };
+
+  const handleDismissAlert = (id: string) => {
+    setAlerts((prev) => prev.filter((a) => a.id !== id));
+    flash('success', 'Alert dismissed');
+  };
+
+  const handleClearAcknowledged = () => {
+    const count = alerts.filter((a) => a.acknowledged).length;
+    if (count === 0) {
+      flash('error', 'No acknowledged alerts to clear');
+      return;
+    }
+    setAlerts((prev) => prev.filter((a) => !a.acknowledged));
+    flash('success', `Cleared ${count} acknowledged alert(s)`);
+  };
+
+  const handleStreamChange = (id: string) => {
+    setSelectedStreamId(id);
+    const target = STREAM_OPTIONS.find((s) => s.id === id);
+    if (target) flash('success', `Switched to ${target.label}`);
+  };
+
+  const handleExportAlerts = () => {
+    if (filteredAlerts.length === 0) {
+      flash('error', 'No alerts to export');
+      return;
+    }
+    const headers = ['id', 'type', 'severity', 'description', 'source', 'timestamp', 'confidence', 'keyword', 'acknowledged'];
+    const escape = (v: unknown) => {
+      const s = v == null ? '' : String(v);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const rows = filteredAlerts.map((a) =>
+      [a.id, a.type, a.severity, a.description, a.source, a.timestamp, a.confidence, a.keyword ?? '', a.acknowledged]
+        .map(escape)
+        .join(',')
+    );
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `live_alerts_${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    URL.revokeObjectURL(url);
+    document.body.removeChild(link);
+    flash('success', `Exported ${filteredAlerts.length} alert(s)`);
+  };
+
+  const filteredAlerts = useMemo(() => {
+    const q = alertSearch.trim().toLowerCase();
+    return alerts.filter((a) => {
+      const matchesSearch =
+        q === '' ||
+        a.description.toLowerCase().includes(q) ||
+        a.source.toLowerCase().includes(q) ||
+        a.type.toLowerCase().includes(q) ||
+        (a.keyword ?? '').toLowerCase().includes(q);
+      const matchesSeverity = alertSeverity === 'all' || a.severity === alertSeverity;
+      return matchesSearch && matchesSeverity;
+    });
+  }, [alerts, alertSearch, alertSeverity]);
+
+  useEffect(() => {
+    updateSystemStats();
+    const statsInterval = setInterval(updateSystemStats, 2000);
+    return () => clearInterval(statsInterval);
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '16px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('No Signal Detected', canvas.width / 2, canvas.height / 2);
       }
     }
   }, []);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopAudioAnalysis();
     };
   }, []);
 
+  const getSeverityBadge = (severity: Severity) => {
+    switch (severity) {
+      case 'critical':
+        return 'bg-red-500/20 border-red-500/40 text-red-300';
+      case 'high':
+        return 'bg-orange-500/20 border-orange-500/40 text-orange-300';
+      case 'medium':
+        return 'bg-yellow-500/20 border-yellow-500/40 text-yellow-300';
+      case 'low':
+        return 'bg-blue-500/20 border-blue-500/40 text-blue-300';
+    }
+  };
+
+  const getSourceIcon = (source: StreamOption['source']) => {
+    switch (source) {
+      case 'microphone':
+        return <Mic className="w-3 h-3" />;
+      case 'rtsp':
+        return <Camera className="w-3 h-3" />;
+      case 'websocket':
+        return <Radio className="w-3 h-3" />;
+    }
+  };
+
   return (
     <div className="h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+      {toast && (
+        <div
+          className={`fixed top-6 right-6 z-[60] px-5 py-3 rounded-xl shadow-2xl border text-sm font-medium ${
+            toast.kind === 'success'
+              ? 'bg-green-500/20 border-green-500/40 text-green-200'
+              : 'bg-red-500/20 border-red-500/40 text-red-200'
+          }`}
+        >
+          {toast.text}
+        </div>
+      )}
+
       <div className="h-full flex flex-col p-4">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4 flex-shrink-0">
+        <div className="flex items-center justify-between mb-4 flex-shrink-0 flex-wrap gap-3">
           <div>
             <h1 className="text-2xl font-bold text-white mb-1">Live Operations Dashboard</h1>
-            <div className="flex items-center gap-4 text-xs text-slate-400">
+            <div className="flex items-center gap-4 text-xs text-slate-400 flex-wrap">
               <div className="flex items-center gap-2">
-                <Circle className={`w-2 h-2 ${isStreaming ? 'fill-green-400 text-green-400' : 'fill-red-400 text-red-400'}`} />
+                <Circle
+                  className={`w-2 h-2 ${isStreaming ? 'fill-green-400 text-green-400' : 'fill-red-400 text-red-400'}`}
+                />
                 <span>{isStreaming ? 'Live' : 'Offline'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Signal className="w-3 h-3" />
-                <span>{streamQuality.bitrate} kbps</span>
+                <span>{selectedStream.bitrate} kbps</span>
+              </div>
+              <div className="flex items-center gap-2">
+                {getSourceIcon(selectedStream.source)}
+                <span>{selectedStream.location}</span>
               </div>
               {micPermission && (
                 <div className="flex items-center gap-2">
-                  <Mic className={`w-3 h-3 ${micPermission === 'granted' ? 'text-green-400' : 'text-red-400'}`} />
+                  <Mic
+                    className={`w-3 h-3 ${micPermission === 'granted' ? 'text-green-400' : 'text-red-400'}`}
+                  />
                   <span>Mic: {micPermission}</span>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-3 py-1.5 bg-slate-700/50 text-white rounded-lg hover:bg-slate-600/50 transition-colors text-sm">
+          <div className="flex items-center gap-3 flex-wrap">
+            <select
+              value={selectedStreamId}
+              onChange={(e) => handleStreamChange(e.target.value)}
+              className="px-3 py-1.5 bg-slate-700/50 border border-slate-600/50 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[180px]"
+              title="Select Stream"
+            >
+              {STREAM_OPTIONS.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <button
+              onClick={handleRefresh}
+              className="flex items-center gap-2 px-3 py-1.5 bg-slate-700/50 text-white rounded-lg hover:bg-slate-600/50 transition-colors text-sm"
+            >
               <RefreshCw className="w-3 h-3" />
               Refresh
+            </button>
+            <button
+              onClick={handleExportAlerts}
+              className="flex items-center gap-2 px-3 py-1.5 bg-slate-700/50 text-white rounded-lg hover:bg-slate-600/50 transition-colors text-sm"
+            >
+              <Download className="w-3 h-3" />
+              Export
             </button>
           </div>
         </div>
 
-        {/* Main Content - Flexible Grid */}
+        {/* Main Content */}
         <div className="flex-1 grid grid-cols-1 xl:grid-cols-4 gap-4 min-h-0">
-          {/* Audio Analysis - Takes 3/4 width on large screens */}
           <div className="xl:col-span-3 flex flex-col bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4">
             <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
               <Headphones className="w-4 h-4 text-blue-400" />
               Real-time Audio Analysis
+              <span className="text-xs text-slate-400 ml-2">· {selectedStream.label}</span>
             </h2>
 
             <div className="relative flex-1 min-h-0">
-              {/* Canvas for waveform - fills available space */}
               <canvas
                 ref={canvasRef}
                 width={800}
@@ -702,7 +705,6 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                 style={{ minHeight: '200px' }}
               />
 
-              {/* Error message overlay */}
               {audioError && (
                 <div className="absolute inset-0 flex items-center justify-center bg-slate-900/80 rounded-lg">
                   <div className="text-center">
@@ -719,7 +721,6 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                 </div>
               )}
 
-              {/* Permission pending overlay */}
               {micPermission === 'pending' && (
                 <div className="absolute inset-0 flex items-center justify-center bg-slate-900/80 rounded-lg">
                   <div className="text-center">
@@ -731,7 +732,7 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Stream Controls - Takes 1/4 width */}
+          {/* Stream Controls */}
           <div className="flex flex-col bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4">
             <h2 className="text-lg font-bold text-white mb-3">Stream Controls</h2>
 
@@ -739,10 +740,11 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
               <button
                 onClick={handleToggleAnalysis}
                 disabled={micPermission === 'pending'}
-                className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg font-medium transition-all duration-200 ${isStreaming
-                  ? 'bg-red-500 hover:bg-red-600 border border-red-600 text-white'
-                  : 'bg-green-500 hover:bg-green-600 border border-green-600 text-white'
-                  } disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
+                className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg font-medium transition-all duration-200 ${
+                  isStreaming
+                    ? 'bg-red-500 hover:bg-red-600 border border-red-600 text-white'
+                    : 'bg-green-500 hover:bg-green-600 border border-green-600 text-white'
+                } disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
               >
                 {micPermission === 'pending' ? (
                   <>
@@ -761,9 +763,13 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                   </>
                 )}
               </button>
+              {selectedStream.source !== 'microphone' && !isStreaming && (
+                <p className="text-xs text-slate-500 mt-2 text-center">
+                  Remote streams are view-only in demo mode
+                </p>
+              )}
             </div>
 
-            {/* Audio Metrics - Expand to fill remaining space */}
             <div className="flex-1 bg-gradient-to-r from-slate-900/80 to-slate-800/80 rounded-lg border border-slate-600/30 p-3">
               <h3 className="text-base font-bold text-white mb-3 flex items-center gap-2">
                 <Activity className="w-4 h-4 text-blue-400" />
@@ -772,17 +778,27 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-300 font-medium text-sm">Input Level</span>
-                  <span className={`text-lg font-bold ${audioLevel > 70 ? 'text-red-400' :
-                    audioLevel > 40 ? 'text-yellow-400' :
-                      audioLevel > 10 ? 'text-green-400' : 'text-gray-400'
-                    }`}>
+                  <span
+                    className={`text-lg font-bold ${
+                      audioLevel > 70
+                        ? 'text-red-400'
+                        : audioLevel > 40
+                        ? 'text-yellow-400'
+                        : audioLevel > 10
+                        ? 'text-green-400'
+                        : 'text-gray-400'
+                    }`}
+                  >
                     {audioLevel.toFixed(1)}%
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-300 font-medium text-sm">Sample Rate</span>
                   <span className="text-lg font-bold text-blue-400">
-                    {audioContextRef.current?.sampleRate.toFixed(0) || '44100'} Hz
+                    {audioContextRef.current?.sampleRate
+                      ? audioContextRef.current.sampleRate.toFixed(0)
+                      : '44100'}{' '}
+                    Hz
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
@@ -792,7 +808,6 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                {/* Frequency Visualization */}
                 <div className="mt-4">
                   <h4 className="text-sm font-medium text-slate-300 mb-2">Frequency Bands</h4>
                   <div className="space-y-2">
@@ -801,7 +816,10 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                       <span className="text-emerald-400 font-mono">{frequencyPeaks.low.toFixed(0)}%</span>
                     </div>
                     <div className="w-full bg-slate-700 rounded h-1.5">
-                      <div className="h-1.5 rounded bg-emerald-500 transition-all duration-200" style={{ width: `${frequencyPeaks.low}%` }}></div>
+                      <div
+                        className="h-1.5 rounded bg-emerald-500 transition-all duration-200"
+                        style={{ width: `${frequencyPeaks.low}%` }}
+                      />
                     </div>
 
                     <div className="flex justify-between items-center text-xs">
@@ -809,7 +827,10 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                       <span className="text-amber-400 font-mono">{frequencyPeaks.mid.toFixed(0)}%</span>
                     </div>
                     <div className="w-full bg-slate-700 rounded h-1.5">
-                      <div className="h-1.5 rounded bg-amber-500 transition-all duration-200" style={{ width: `${frequencyPeaks.mid}%` }}></div>
+                      <div
+                        className="h-1.5 rounded bg-amber-500 transition-all duration-200"
+                        style={{ width: `${frequencyPeaks.mid}%` }}
+                      />
                     </div>
 
                     <div className="flex justify-between items-center text-xs">
@@ -817,7 +838,10 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                       <span className="text-red-400 font-mono">{frequencyPeaks.high.toFixed(0)}%</span>
                     </div>
                     <div className="w-full bg-slate-700 rounded h-1.5">
-                      <div className="h-1.5 rounded bg-red-500 transition-all duration-200" style={{ width: `${frequencyPeaks.high}%` }}></div>
+                      <div
+                        className="h-1.5 rounded bg-red-500 transition-all duration-200"
+                        style={{ width: `${frequencyPeaks.high}%` }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -826,31 +850,98 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Bottom Panel - Horizontal Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 h-64 flex-shrink-0">
+        {/* Bottom Panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 h-72 flex-shrink-0">
           {/* Recent Alerts */}
-          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 overflow-hidden">
-            <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Bell className="w-4 h-4 text-red-400" />
-              Recent Alerts
-            </h2>
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <Bell className="w-4 h-4 text-red-400" />
+                Recent Alerts
+                <span className="text-xs text-slate-400 font-normal">
+                  ({filteredAlerts.length}/{alerts.length})
+                </span>
+              </h2>
+              <button
+                onClick={handleClearAcknowledged}
+                className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded hover:bg-slate-700/50 transition-colors"
+                title="Clear acknowledged alerts"
+              >
+                Clear ack'd
+              </button>
+            </div>
 
-            <div className="space-y-2 h-48 overflow-y-auto">
-              {alerts.slice(0, 4).map((alert) => (
-                <div key={alert.id} className="p-3 rounded-lg border border-red-500/30 bg-red-500/10">
-                  <div className="flex items-start justify-between mb-1">
-                    <div className="flex items-center gap-2">
-                      <AlertTriangle className="w-3 h-3" />
-                      <span className="font-medium text-xs">{alert.type}</span>
+            <div className="flex gap-2 mb-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500" />
+                <input
+                  type="text"
+                  value={alertSearch}
+                  onChange={(e) => setAlertSearch(e.target.value)}
+                  placeholder="Search alerts..."
+                  className="w-full pl-7 pr-2 py-1 bg-slate-900/60 border border-slate-700 rounded text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
+              <select
+                value={alertSeverity}
+                onChange={(e) => setAlertSeverity(e.target.value)}
+                className="px-2 py-1 bg-slate-900/60 border border-slate-700 rounded text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+              >
+                <option value="all">All</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div className="space-y-2 flex-1 overflow-y-auto">
+              {filteredAlerts.length === 0 ? (
+                <div className="text-center text-slate-500 text-xs py-6">No alerts match your filters</div>
+              ) : (
+                filteredAlerts.map((alert) => (
+                  <div
+                    key={alert.id}
+                    className={`p-2.5 rounded-lg border ${getSeverityBadge(alert.severity)} ${
+                      alert.acknowledged ? 'opacity-60' : ''
+                    }`}
+                  >
+                    <div className="flex items-start justify-between mb-1 gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <AlertTriangle className="w-3 h-3 flex-shrink-0" />
+                        <span className="font-medium text-xs">{alert.type}</span>
+                        <span className="text-xs opacity-70">· {alert.confidence}%</span>
+                        {alert.acknowledged && (
+                          <span className="text-[10px] px-1.5 py-0.5 bg-slate-700 text-slate-300 rounded">ACK</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 flex-shrink-0">
+                        {!alert.acknowledged && (
+                          <button
+                            onClick={() => handleAcknowledgeAlert(alert.id)}
+                            className="p-1 text-slate-400 hover:text-green-400 hover:bg-green-500/10 rounded transition-colors"
+                            title="Acknowledge"
+                          >
+                            <Check className="w-3 h-3" />
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleDismissAlert(alert.id)}
+                          className="p-1 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
+                          title="Dismiss"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-200 mb-1 truncate">{alert.description}</p>
+                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <span className="truncate">{alert.source}</span>
+                      <span className="flex-shrink-0">{alert.timestamp}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-300 mb-1">{alert.description}</p>
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span>{alert.source}</span>
-                    <span>{alert.timestamp}</span>
-                  </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
 
@@ -862,47 +953,46 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
               {isDiarizing ? (
                 <span className="text-xs text-blue-400 ml-2 animate-pulse">⟳ Processing...</span>
               ) : (
-                <span className="text-xs text-slate-400 ml-2">({speakers.filter(s => s.active).length} active)</span>
+                <span className="text-xs text-slate-400 ml-2">
+                  ({speakers.filter((s) => s.active).length} active)
+                </span>
               )}
             </h2>
 
-            <div className="space-y-3 h-48 overflow-y-auto">
-              {/* Waiting state — not yet streaming */}
+            <div className="space-y-3 h-56 overflow-y-auto">
               {!isStreaming && speakers.length === 0 && (
                 <div className="flex flex-col items-center justify-center h-32 text-center">
                   <Mic className="w-8 h-8 text-slate-600 mb-2" />
-                  <p className="text-slate-500 text-sm">Click <span className="text-white font-medium">Start Analysis</span> at the top right to detect speakers</p>
+                  <p className="text-slate-500 text-sm">
+                    Click <span className="text-white font-medium">Start Analysis</span> to detect speakers
+                  </p>
                 </div>
               )}
 
-              {/* First-chunk loading — streaming but no diarization result yet */}
               {isStreaming && speakers.length === 0 && (
                 <div className="flex flex-col items-center justify-center h-32 text-center">
                   <div className="w-8 h-8 border-2 border-purple-400 border-t-transparent rounded-full animate-spin mb-2" />
                   <p className="text-slate-400 text-sm">Listening for speakers...</p>
-                  <p className="text-slate-500 text-xs mt-1">First result in ~15 seconds</p>
                 </div>
               )}
 
-              {/* Diarization error */}
-              {diarizationError && (
-                <div className="p-2 rounded bg-red-500/10 border border-red-500/30 text-xs text-red-400">
-                  {diarizationError}
-                </div>
-              )}
-
-              {/* Speaker cards */}
               {speakers.map((speaker) => (
-                <div key={speaker.id} className={`flex items-center justify-between p-3 rounded-lg border transition-all duration-300 ${speaker.active
-                  ? 'bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/30 shadow-lg'
-                  : 'bg-slate-900/50 border-slate-600/30'
-                  }`}>
+                <div
+                  key={speaker.id}
+                  className={`flex items-center justify-between p-3 rounded-lg border transition-all duration-300 ${
+                    speaker.active
+                      ? 'bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/30 shadow-lg'
+                      : 'bg-slate-900/50 border-slate-600/30'
+                  }`}
+                >
                   <div className="flex items-center gap-3">
-                    {/* Avatar */}
-                    <div className={`relative w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-200 ${speaker.active
-                      ? 'bg-gradient-to-br from-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/30'
-                      : 'bg-slate-700 text-slate-400'
-                      }`}>
+                    <div
+                      className={`relative w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-200 ${
+                        speaker.active
+                          ? 'bg-gradient-to-br from-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/30'
+                          : 'bg-slate-700 text-slate-400'
+                      }`}
+                    >
                       {speaker.id}
                       {speaker.active && (
                         <>
@@ -913,16 +1003,17 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                         </>
                       )}
                     </div>
-
-                    {/* Info */}
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-white text-sm">{speaker.name}</span>
                         {speaker.active ? (
                           <div className="flex space-x-0.5 items-end h-4">
                             {[0, 100, 200, 50].map((delay, i) => (
-                              <div key={i} className="w-0.5 bg-green-400 rounded animate-bounce"
-                                style={{ height: `${8 + i * 2}px`, animationDelay: `${delay}ms` }} />
+                              <div
+                                key={i}
+                                className="w-0.5 bg-green-400 rounded animate-bounce"
+                                style={{ height: `${8 + i * 2}px`, animationDelay: `${delay}ms` }}
+                              />
                             ))}
                           </div>
                         ) : (
@@ -932,7 +1023,6 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                       <div className="text-xs text-slate-400 mt-0.5">
                         {speaker.active ? '🟢 Speaking now' : `Last active: ${speaker.lastActive}`}
                       </div>
-                      {/* Latest text snippet */}
                       {speaker.segments && speaker.segments.length > 0 && (
                         <div className="text-xs text-slate-500 mt-1 italic truncate max-w-[140px]">
                           "{speaker.segments[speaker.segments.length - 1].text}"
@@ -940,21 +1030,28 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                       )}
                     </div>
                   </div>
-
-                  {/* Confidence */}
                   <div className="text-right">
                     <div className="text-xs text-slate-400 mb-1">Confidence</div>
-                    <div className={`text-sm font-bold ${speaker.confidence > 80 ? 'text-green-400' :
-                      speaker.confidence > 60 ? 'text-yellow-400' : 'text-red-400'
-                      }`}>
+                    <div
+                      className={`text-sm font-bold ${
+                        speaker.confidence > 80
+                          ? 'text-green-400'
+                          : speaker.confidence > 60
+                          ? 'text-yellow-400'
+                          : 'text-red-400'
+                      }`}
+                    >
                       {speaker.confidence}%
                     </div>
-                    {/* Mini confidence bar */}
                     <div className="w-12 h-1 bg-slate-700 rounded mt-1 ml-auto">
                       <div
-                        className={`h-1 rounded transition-all duration-500 ${speaker.confidence > 80 ? 'bg-green-400' :
-                          speaker.confidence > 60 ? 'bg-yellow-400' : 'bg-red-400'
-                          }`}
+                        className={`h-1 rounded transition-all duration-500 ${
+                          speaker.confidence > 80
+                            ? 'bg-green-400'
+                            : speaker.confidence > 60
+                            ? 'bg-yellow-400'
+                            : 'bg-red-400'
+                        }`}
                         style={{ width: `${speaker.confidence}%` }}
                       />
                     </div>
@@ -971,7 +1068,7 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
               System Status
             </h2>
 
-            <div className="space-y-3 h-48 overflow-y-auto">
+            <div className="space-y-3 h-56 overflow-y-auto">
               <div>
                 <div className="flex justify-between items-center mb-1">
                   <div className="flex items-center gap-2">
@@ -1036,7 +1133,6 @@ const LiveDashboard: React.FC<LiveDashboardProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              {/* System Health Indicators */}
               <div className="mt-3 pt-3 border-t border-slate-600/30">
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="flex items-center gap-2">

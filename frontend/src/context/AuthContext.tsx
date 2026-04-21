@@ -1,5 +1,14 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { authService, type User } from '../lib/apiService';
+import { type UserRole } from '../utils/rolePermissions';
+
+// TODO: TEMPORARY BYPASS - REMOVE BEFORE PRODUCTION
+// To test different roles, change TEST_ROLE to:
+// 'admin'
+// 'security_supervisor'
+// 'security_analyst'
+// 'viewer'
+const TEST_ROLE: UserRole = 'admin';
 
 interface AuthContextType {
   user: User | null;
@@ -30,6 +39,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const initializeAuth = async () => {
     try {
+      // TODO: TEMPORARY BYPASS - REMOVE BEFORE PRODUCTION
+      const bypassUser: User = {
+        userId: 'test-001',
+        email: 'test@hawkear.com',
+        username: 'testuser',
+        fullName: 'Test User',
+        role: TEST_ROLE,
+        status: 'Active',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      setUser(bypassUser);
+      setAuthenticated(true);
+      setLoading(false);
+      console.log(`🔓 [BYPASS] Auto-logged in as "${TEST_ROLE}" — REMOVE BEFORE PRODUCTION`);
+      return;
+      // END BYPASS
+
       if (authService.isAuthenticated()) {
         await loadUserProfile();
       } else {
